@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  postgis:
+    image: postgis/postgis:15-3.4
+    container_name: postgis-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: gisdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
